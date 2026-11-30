@@ -1,14 +1,14 @@
 # cockpit-hal
 
-在 Cockpit 侧栏添加由 `tmux` 保持运行的终端。预置 `btop` 和 `amdtop`，从 Cockpit 首页登录时默认打开 `btop`。
+Add persistent `tmux` terminals to the Cockpit sidebar. The plugin comes with `btop` and `amdtop` presets and opens `btop` by default when you sign in from the Cockpit home page.
 
-在「终端管理」里输入名称和启动命令，即可创建并打开一个新的侧栏终端。点「设为默认」可以更改登录落地页。关闭浏览器后，会话仍在服务器上运行。服务器重启后，终端配置会保留，下次打开时会重新执行启动命令。
+In **Terminal Manager**, enter a name and a startup command to create a sidebar entry and open its terminal. Select **Make default** to change the terminal that opens at sign-in. Sessions keep running on the server when you close the browser. After a server reboot, the terminal settings are preserved and the command starts again the next time you open the terminal.
 
-## 安装
+## Installation
 
-在 Cockpit 服务器上，以平常登录 Cockpit 的 Linux 用户运行。插件需要 Cockpit 360 或更新版本、Python 3、Bash、`tmux` 和 `tmux-256color` terminfo 条目。已在 Ubuntu 26.04、Cockpit 360 和 tmux 3.6 上验证。
+Install on the Cockpit server as the same Linux user you sign in with. The plugin requires Cockpit 360 or later, Python 3, Bash, `tmux`, and the `tmux-256color` terminfo entry. It was tested on Ubuntu 26.04 with Cockpit 360 and tmux 3.6.
 
-在克隆的仓库根目录运行以下命令，将已提交的插件文件安装到用户目录。安装目录已存在时，`mkdir` 会报错并停止，保留已配置的终端。
+Run the following from the root of the cloned repository to install the committed plugin files in your user directory. If the installation directory already exists, the command stops to preserve your terminal settings.
 
 ```bash
 (
@@ -22,20 +22,20 @@
 )
 ```
 
-`btop` 预置项使用 `/usr/bin/btop`。`amdtop` 预置项使用 `~/.local/bin/amdtop`，可以按 [amdtop 上游说明](https://github.com/lhl/amdtop) 安装，也可以用 Cargo 安装已验证的版本。
+The presets expect `btop` at `/usr/bin/btop` and `amdtop` at `~/.local/bin/amdtop`. The following Cargo command installs the tested version of `amdtop`. See the [amdtop installation instructions](https://github.com/lhl/amdtop).
 
 ```bash
 cargo install --locked amdtop --version 0.2.6 --root "$HOME/.local"
 ```
 
-登录或刷新 Cockpit 后，侧栏的「系统」下会出现 `btop`、`amdtop` 和「终端管理」。
+Sign in to Cockpit or refresh the page. **btop**, **amdtop**, and **Terminal Manager** appear under **System** in the sidebar.
 
-## 会话与配置
+## Sessions and configuration
 
-- 启动命令由登录用户的 Bash 执行，工作目录为用户主目录。
-- 各终端使用专用的 `cockpit-hal` tmux 服务。可用 `tmux -L cockpit-hal list-sessions` 查看正在运行的会话。
-- 安装目录里的 `manifest.json` 保存终端名称、命令和默认项，新增终端也会在安装目录生成对应的 HTML 符号链接。备份配置时保存整个安装目录。
+- Startup commands run in Bash as the signed-in user, starting in that user's home directory.
+- The terminals share a dedicated `cockpit-hal` tmux server. Run `tmux -L cockpit-hal list-sessions` to see active sessions.
+- The installed `manifest.json` stores terminal names, startup commands, and the default terminal. Each new terminal also gets an HTML symlink in the installation directory. Back up the entire directory to preserve your configuration.
 
-## 前端依赖
+## Frontend dependencies
 
-仓库包含 `@xterm/xterm` 5.5.0 和 `@xterm/addon-fit` 0.10.0，无需 Node.js 构建。相应许可见 [vendor](vendor/) 目录。
+The repository includes prebuilt copies of `@xterm/xterm` 5.5.0 and `@xterm/addon-fit` 0.10.0. Their licenses are in the [vendor directory](vendor/).

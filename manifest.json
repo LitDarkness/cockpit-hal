@@ -4,7 +4,7 @@
   },
   "menu": {
     "index": {
-      "label": "终端管理",
+      "label": "Terminal Manager",
       "order": -999
     },
     "btop": {

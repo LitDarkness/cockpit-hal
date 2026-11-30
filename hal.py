@@ -32,7 +32,7 @@ def read_manifest():
 
 def save(manifest):
     config = manifest[CONFIG_KEY]
-    menu = {"index": {"label": "终端管理", "order": -999}}
+    menu = {"index": {"label": "Terminal Manager", "order": -999}}
     for entry in config["terminals"]:
         terminal_id = entry["id"]
         menu[terminal_id] = {
@@ -58,9 +58,9 @@ def save(manifest):
 def validate(name, command):
     name, command = name.strip(), command.strip()
     if not name or len(name) > 48 or any(not char.isprintable() for char in name):
-        raise ValueError("终端名称须为 1–48 个可见字符。")
+        raise ValueError("Use 1–48 printable characters for the terminal name.")
     if not command or len(command) > 2048 or "\0" in command:
-        raise ValueError("请输入 1–2048 个字符的启动命令。")
+        raise ValueError("Enter a startup command with 1–2048 characters and no null bytes.")
     return name, command
 
 
@@ -68,7 +68,7 @@ def find_entry(config, terminal_id):
     for entry in config["terminals"]:
         if entry["id"] == terminal_id:
             return entry
-    raise ValueError("该终端已删除或不存在。")
+    raise ValueError("This terminal no longer exists.")
 
 
 def tmux(*args, check=True):
@@ -98,7 +98,7 @@ def update(action, args):
         if action == "create":
             name, command = validate(*args)
             if any(entry["name"] == name for entry in config["terminals"]):
-                raise ValueError("这个终端名称已经存在。")
+                raise ValueError("A terminal with that name already exists.")
             while True:
                 terminal_id = "t-" + secrets.token_hex(6)
                 page = PACKAGE / (terminal_id + ".html")
@@ -129,7 +129,7 @@ def update(action, args):
             tmux("kill-session", "-t", "=" + terminal_id, check=False)
             (PACKAGE / (terminal_id + ".html")).unlink(missing_ok=True)
         else:
-            raise ValueError("未知操作。")
+            raise ValueError("Unknown action.")
         return config
 
 
@@ -138,7 +138,7 @@ def main():
     if action == "attach":
         terminal_id, = args
         if not re.fullmatch(r"btop|amdtop|t-[0-9a-f]{12}", terminal_id):
-            raise ValueError("无效的终端 ID。")
+            raise ValueError("Invalid terminal ID.")
         attach(terminal_id)
     else:
         print(json.dumps(update(action, args), ensure_ascii=False))

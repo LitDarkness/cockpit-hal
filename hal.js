@@ -59,13 +59,13 @@ async function setupManager() {
             if (entry.id === config.default) {
                 const marker = document.createElement("span");
                 marker.className = "default-label";
-                marker.textContent = "默认打开";
+                marker.textContent = "Default at sign-in";
                 actions.append(marker);
             } else {
-                actions.append(button("设为默认", () => change("default", entry.id)));
+                actions.append(button("Make default", () => change("default", entry.id)));
             }
-            actions.append(button("删除", () => {
-                if (window.confirm("删除「" + entry.name + "」并结束它的 tmux 会话？"))
+            actions.append(button("Delete", () => {
+                if (window.confirm(`Delete "${entry.name}" and end its tmux session?`))
                     change("delete", entry.id);
             }));
             item.append(details, actions);
@@ -87,7 +87,7 @@ async function setupManager() {
             try {
                 await bus.call("/packages", "cockpit.Packages", "Reload", []);
             } catch (error) {
-                showStatus("已保存。刷新 Cockpit 页面可更新侧边栏。");
+                showStatus("Saved. Refresh Cockpit to update the sidebar.");
                 return;
             }
             if (action === "create")
@@ -122,7 +122,7 @@ async function setupTerminal() {
         const config = await backend("list");
         const entry = config.terminals.find(({ id }) => id === terminalId);
         if (!entry) {
-            state.textContent = "该终端已删除或不存在。";
+            state.textContent = "This terminal no longer exists.";
             return;
         }
         $("terminal-title").textContent = entry.name;
@@ -157,7 +157,7 @@ async function setupTerminal() {
             return;
         connecting = false;
         connectButton.hidden = true;
-        state.textContent = "连接中…";
+        state.textContent = "Connecting…";
         term.reset();
         const current = cockpit.channel({
             payload: "stream",
@@ -178,7 +178,7 @@ async function setupTerminal() {
             channel = null;
             state.textContent = options.message || (options.problem
                 ? cockpit.message(options.problem)
-                : "会话已结束或已断开。");
+                : "The session ended or disconnected.");
             connectButton.hidden = false;
         });
     }

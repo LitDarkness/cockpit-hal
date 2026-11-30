@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>常驻终端</title>
+  <title>Persistent terminals</title>
   <link rel="stylesheet" href="vendor/xterm.css">
   <link rel="stylesheet" href="hal.css">
   <script defer src="../base1/cockpit.js"></script>
@@ -13,22 +13,22 @@
 </head>
 <body>
   <main id="manager" hidden>
-    <h1>常驻终端</h1>
+    <h1>Persistent terminals</h1>
     <p id="manager-status" class="notice" role="status" hidden></p>
     <form id="create">
-      <label>名称 <input id="name" required maxlength="48" placeholder="例如 journal"></label>
-      <label>启动命令 <input id="command" required maxlength="2048" spellcheck="false" placeholder="例如 journalctl -f"></label>
-      <button type="submit" class="primary">新建终端</button>
+      <label>Name <input id="name" required maxlength="48" placeholder="e.g. journal"></label>
+      <label>Startup command <input id="command" required maxlength="2048" spellcheck="false" placeholder="e.g. journalctl -f"></label>
+      <button type="submit" class="primary">Create terminal</button>
     </form>
-    <p id="empty" hidden>还没有终端。</p>
-    <ul id="terminals" aria-label="已配置的终端"></ul>
+    <p id="empty" hidden>No terminals yet.</p>
+    <ul id="terminals" aria-label="Configured terminals"></ul>
   </main>
   <main id="terminal-page" hidden>
     <header>
-      <h1 id="terminal-title">终端</h1>
+      <h1 id="terminal-title">Terminal</h1>
       <span id="connection-state" class="notice" role="status"></span>
-      <button id="connect" class="primary" type="button" hidden>连接</button>
-      <button id="manage" type="button">管理终端</button>
+      <button id="connect" class="primary" type="button" hidden>Reconnect</button>
+      <button id="manage" type="button">Manage terminals</button>
     </header>
     <div id="screen"></div>
   </main>
