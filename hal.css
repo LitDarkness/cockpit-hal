@@ -1,0 +1,38 @@
+:root {
+    color-scheme: light dark;
+    font: 15px/1.5 system-ui, sans-serif;
+    --line: light-dark(#d2d2d2, #454c54);
+    --muted: light-dark(#4d5966, #b8c3ce);
+    --link: light-dark(#005eaa, #92c5fb);
+    --panel: light-dark(#f5f7f9, #20262e);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+h1 { font-size: 1.5rem; font-weight: 600; margin: 0; }
+button, input { font: inherit; min-height: 36px; border: 1px solid var(--line); border-radius: 4px; }
+button { padding: 0.35rem 0.8rem; cursor: pointer; background: Canvas; color: CanvasText; }
+button:hover { border-color: var(--link); }
+button:disabled { opacity: 0.65; cursor: default; }
+button.primary { color: white; background: #0066b3; border-color: #0066b3; }
+button.primary:hover { background: #00558f; }
+button.link { color: var(--link); border: none; background: transparent; padding: 0; min-height: auto; text-align: left; }
+button.link:hover { text-decoration: underline; }
+input { display: block; padding: 0.35rem 0.55rem; width: 100%; }
+.notice, .default-label { color: var(--muted); }
+#manager { max-width: 72rem; padding: 1.5rem; }
+#create { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(14rem, 2.5fr) auto; gap: 0.75rem; align-items: end; margin: 1.25rem 0; }
+#create label { font-weight: 600; }
+#create input { margin-top: 0.25rem; font-weight: normal; }
+#terminals { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
+#terminals li { padding: 0.65rem 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+#terminals code { display: block; color: var(--muted); overflow-wrap: anywhere; }
+.actions { display: flex; align-items: center; gap: 0.55rem; flex-shrink: 0; }
+#terminal-page:not([hidden]) { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+header { padding: 0.65rem 1rem; display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; background: var(--panel); border-bottom: 1px solid var(--line); }
+header h1 { margin-right: auto; overflow-wrap: anywhere; }
+#screen { flex: 1; min-height: 0; min-width: 0; overflow: hidden; background: #12161b; }
+#screen .xterm { height: 100%; }
+@media (max-width: 620px) {
+    #create { grid-template-columns: 1fr; }
+    #terminals li { align-items: start; flex-direction: column; gap: 0.35rem; }
+}

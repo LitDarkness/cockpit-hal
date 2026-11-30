@@ -1,0 +1,35 @@
+{
+  "requires": {
+    "cockpit": "360"
+  },
+  "menu": {
+    "index": {
+      "label": "终端管理",
+      "order": -999
+    },
+    "btop": {
+      "label": "btop",
+      "order": -1000
+    },
+    "amdtop": {
+      "label": "amdtop",
+      "order": -998
+    }
+  },
+  "x-cockpit-hal": {
+    "default": "btop",
+    "terminals": [
+      {
+        "id": "btop",
+        "name": "btop",
+        "command": "exec /usr/bin/btop"
+      },
+      {
+        "id": "amdtop",
+        "name": "amdtop",
+        "command": "exec \"$HOME/.local/bin/amdtop\""
+      }
+    ]
+  },
+  "content-security-policy": "style-src 'self' 'unsafe-inline'"
+}
